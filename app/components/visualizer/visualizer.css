@@ -24,7 +24,7 @@
 }
 .visualizer-heading h1 { font-size: clamp(30px, 3.4vw, 43px); }
 .visualizer-heading p { margin-top: 6px; color: var(--work-muted); font-size: 14px; }
-.workspace-expand, .visualizer-tools button, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.workspace-expand, .visualizer-toolbar .add-section, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
 .workspace-expand { flex-shrink: 0; min-height: 37px; }
 
 .visualizer-layout {
@@ -57,11 +57,9 @@
 }
 .visualizer-toolbar .flow-tabs button:hover { background: #1c2940; }
 .visualizer-toolbar .flow-tabs button.selected { background: #18383d; color: var(--mint); border-color: #2b5155; }
-.visualizer-tools { display: flex; flex-wrap: wrap; gap: 7px; }
-.visualizer-tools .edit-toggle { color: #c3cfe0; }
-.visualizer-tools .add-section { color: #091d1a; background: var(--mint); border-color: transparent; cursor: grab; font-weight: 750; touch-action: none; user-select: none; }
-.visualizer-tools .add-section:hover { color: #091d1a; background: #a1f7e3; }
-.visualizer-tools .add-section:active { cursor: grabbing; }
+.visualizer-toolbar .add-section { color: #091d1a; background: var(--mint); border-color: transparent; cursor: grab; font-weight: 750; touch-action: none; user-select: none; }
+.visualizer-toolbar .add-section:hover { color: #091d1a; background: #a1f7e3; }
+.visualizer-toolbar .add-section:active { cursor: grabbing; }
 .visualizer-board-heading, .visualizer-canvas-footer {
   display: flex;
   flex-wrap: wrap;
@@ -74,7 +72,6 @@
 .visualizer-board-heading { min-height: 44px; border-bottom: 1px solid #1f2b40; }
 .visualizer-board-heading h2 { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0; }
 .visualizer-board-heading h2 svg { color: var(--mint); }
-.visualizer-preset { color: var(--work-muted); font: 11px var(--mono); }
 
 .visualizer-board {
   position: relative;
@@ -235,7 +232,6 @@
 .inspector-properties label { display: grid; gap: 4px; color: var(--work-muted); font-size: 12px; }
 .inspector-properties input { width: 100%; font-size: 13px; }
 .remove-section { display: flex; justify-self: start; align-items: center; gap: 6px; padding: 6px 9px; font-size: 12px; }
-.scenario-editor-anchor { scroll-margin-top: 15px; }
 
 @container (max-width: 680px) {
   .device-grip { display: none; }

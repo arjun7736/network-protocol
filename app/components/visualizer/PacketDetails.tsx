@@ -48,9 +48,7 @@ export default function PacketDetails({
             {active ? active[0] || "Untitled packet" : `${flow} exchange`}
           </strong>
           <p>
-            {active
-              ? active[3] || "Add an explanation in the scenario editor."
-              : "Run the simulation to watch the exchange, or use Next step to go through one message at a time."}
+            {active?.[3] ?? "Run the simulation to watch the exchange, or use Next step to go through one message at a time."}
           </p>
         </div>
       </section>

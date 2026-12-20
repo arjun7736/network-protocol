@@ -4,7 +4,6 @@ import Icon from "../Icon";
 import CanvasInspector from "./CanvasInspector";
 import NetworkCanvas from "./NetworkCanvas";
 import PacketDetails from "./PacketDetails";
-import ScenarioEditor from "./ScenarioEditor";
 import {
   availableSectionPosition,
   clamp,
@@ -14,7 +13,7 @@ import {
   sectionPosition,
   sectionSize,
 } from "./sections";
-import type { CanvasSelection, Device, Endpoint, Packet, Point, Section } from "./types";
+import type { CanvasSelection, Device, Endpoint, Point, Section } from "./types";
 import "./visualizer.css";
 
 const defaultPositions: Record<Device, Point> = {
@@ -30,6 +29,8 @@ const defaultAddresses = {
   DNS: "192.0.2.53",
   Server: "203.0.113.10",
 };
+
+const playbackInterval = 1250;
 
 export default function ConnectionVisualizer({
   visible,
@@ -47,19 +48,14 @@ export default function ConnectionVisualizer({
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
   const [addresses, setAddresses] = useState(defaultAddresses);
-  const [customFlows, setCustomFlows] = useState<Partial<Record<Flow, Packet[]>>>({});
-  const [editing, setEditing] = useState(false);
   const [layouts, setLayouts] = useState<Partial<Record<Flow, Partial<Record<Device, Point>>>>>({});
   const [sectionLayouts, setSectionLayouts] = useState<Partial<Record<Flow, Section[]>>>({});
   const nextSectionId = useRef(2);
   const canvas = useRef<HTMLDivElement>(null);
   const sectionDrag = useRef<{ pointer: number; start: Point; moved: boolean }>(null);
   const [sectionPreview, setSectionPreview] = useState<Point>();
-  const editor = useRef<HTMLDivElement>(null);
-  const editorToggle = useRef<HTMLButtonElement>(null);
   const [selection, setSelection] = useState<CanvasSelection>();
-  const [interval, setIntervalMs] = useState(1250);
-  const packets: readonly Packet[] = customFlows[flow] ?? flows[flow];
+  const packets = flows[flow];
   const sections = sectionLayouts[flow] ?? defaultSections;
   const targets: Endpoint[] = [
     ...(flow === "HTTPS" || flow === "DNS" ? ["DNS" as const] : []),
@@ -74,13 +70,9 @@ export default function ConnectionVisualizer({
     const timer = window.setTimeout(() => {
       setStep(step + 1);
       if (step + 1 === last) setPlaying(false);
-    }, interval);
+    }, playbackInterval);
     return () => window.clearTimeout(timer);
-  }, [playing, step, last, interval, visible]);
-
-  useEffect(() => {
-    if (editing && visible) editor.current?.focus();
-  }, [editing, visible]);
+  }, [playing, step, last, visible]);
 
   function changeFlow(next: Flow) {
     setFlow(next);
@@ -100,11 +92,6 @@ export default function ConnectionVisualizer({
     }
     if (step < 0 || step === last) setStep(0);
     setPlaying(last > 0);
-  }
-
-  function updatePackets(next: Packet[]) {
-    setCustomFlows((previous) => ({ ...previous, [flow]: next }));
-    reset();
   }
 
   function position(name: Device) {
@@ -183,21 +170,6 @@ export default function ConnectionVisualizer({
     setAddresses((previous) => ({ ...previous, [device]: address }));
   }
 
-  function restoreDefaults() {
-    setAddresses(defaultAddresses);
-    setLayouts((previous) => ({ ...previous, [flow]: undefined }));
-    setSectionLayouts((previous) => ({ ...previous, [flow]: undefined }));
-    setSelection(undefined);
-    setIntervalMs(1250);
-    setCustomFlows((previous) => ({ ...previous, [flow]: undefined }));
-    reset();
-  }
-
-  function closeEditor() {
-    setEditing(false);
-    editorToggle.current?.focus();
-  }
-
   return (
     <div className="visualizer">
       <div className="visualizer-heading">
@@ -245,47 +217,28 @@ export default function ConnectionVisualizer({
                 </button>
               ))}
             </div>
-            <div className="visualizer-tools">
-              <button
-                ref={editorToggle}
-                type="button"
-                className="secondary edit-toggle"
-                aria-expanded={editing}
-                aria-controls={editing ? "scenario-editor" : undefined}
-                onClick={() => {
-                  if (editing) closeEditor();
-                  else {
-                    setPlaying(false);
-                    setEditing(true);
-                  }
-                }}
-              >
-                <Icon name="settings" size={16} /> {editing ? "Close editor" : "Edit scenario"}
-              </button>
-              <button
-                type="button"
-                className="secondary add-section"
-                title="Click to add a section, or drag this button onto the canvas"
-                onClick={(event) => {
-                  if (event.detail === 0) addSection();
-                }}
-                onPointerDown={(event) => {
-                  if (!event.isPrimary || event.button !== 0) return;
-                  sectionDrag.current = {
-                    pointer: event.pointerId,
-                    start: { x: event.clientX, y: event.clientY },
-                    moved: false,
-                  };
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                }}
-              >
-                <Icon name="plus" size={17} /> Add section
-              </button>
-            </div>
+            <button
+              type="button"
+              className="secondary add-section"
+              title="Click to add a section, or drag this button onto the canvas"
+              onClick={(event) => {
+                if (event.detail === 0) addSection();
+              }}
+              onPointerDown={(event) => {
+                if (!event.isPrimary || event.button !== 0) return;
+                sectionDrag.current = {
+                  pointer: event.pointerId,
+                  start: { x: event.clientX, y: event.clientY },
+                  moved: false,
+                };
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }}
+            >
+              <Icon name="plus" size={17} /> Add section
+            </button>
           </header>
           <div className="visualizer-board-heading">
             <h2 id="simulation-title"><Icon name="network" size={17} /> Network topology</h2>
-            <span className="visualizer-preset">{customFlows[flow] ? "Custom sequence" : "Protocol preset"}</span>
           </div>
           <NetworkCanvas
             key={flow}
@@ -340,25 +293,6 @@ export default function ConnectionVisualizer({
           }}
         />
       </div>
-      {editing && (
-        <div ref={editor} tabIndex={-1} className="scenario-editor-anchor">
-          <ScenarioEditor
-            key={flow}
-            flow={flow}
-            devices={nodes.map(({ name }) => name)}
-            targets={targets}
-            addresses={addresses}
-            interval={interval}
-            packets={packets}
-            onAddressChange={changeAddress}
-            onSpeedChange={setIntervalMs}
-            onPacketsChange={updatePackets}
-            onRestoreDefaults={restoreDefaults}
-            onPause={() => setPlaying(false)}
-            onClose={closeEditor}
-          />
-        </div>
-      )}
       <PacketDetails flow={flow} packets={packets} step={step} />
     </div>
   );

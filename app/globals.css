@@ -68,8 +68,6 @@ h2 { font-size: 19px; letter-spacing: -.02em; }
   100% { left: var(--to-x); top: var(--to-y); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .packet { display: none; } }
-.packet-grip { display: inline-block; padding: 0 5px; cursor: grab; font-size: 21px; line-height: 1; vertical-align: middle; }
-.packet-edit.packet-drop-target { border-color: var(--mint); background: #143134; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .primary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid transparent; background: var(--mint); color: #092019; border-radius: 7px; padding: 8px 13px; font-size: 14px; font-weight: 750; }
 .primary:hover { background: #a1f7e3; }
@@ -121,24 +119,9 @@ select { appearance: none; padding-right: 35px; background-image: linear-gradien
   .lower, .learning { grid-template-columns: 1fr; }
   .node { --node-half: 25px; }
 }
-.scenario-editor { margin-top: 15px; }
 .editor-heading { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 .editor-heading p { margin: 3px 0 0; }
-.address-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin-top: 18px; }
-.scenario-editor label { min-width: 0; display: grid; align-content: start; gap: 5px; font-size: 14px; color: var(--muted); }
-.scenario-editor input, .scenario-editor select, .scenario-editor textarea { width: 100%; }
-.scenario-editor textarea { resize: vertical; padding: 8px 11px; background: #111b2e; border: 1px solid #34445d; border-radius: 7px; color: var(--text); font: inherit; }
-.scenario-editor textarea:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-.sequence-heading { align-items: center; margin-top: 25px; }
-.sequence-heading h3 { margin: 0; }
-.packet-edit { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; min-width: 0; margin: 12px 0 0; padding: 13px; border: 1px solid var(--border); border-radius: 8px; }
-.packet-edit legend { padding: 0 5px; color: var(--mint); font: 13px var(--mono); }
-.packet-description, .packet-actions { grid-column: 1 / -1; }
-.packet-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .node small { max-width: clamp(76px, 15vw, 140px); overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 520px) {
-  .packet-edit { grid-template-columns: 1fr; }
-}
 
 .topology-dock { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .topology-dock button { display: inline-flex; align-items: center; gap: 6px; }
