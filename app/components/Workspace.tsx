@@ -5,6 +5,7 @@ import Icon from "./Icon";
 import BasicsLessons from "./BasicsLessons";
 import ProtocolLibrary from "./ProtocolLibrary";
 import NetworkSetup from "./NetworkSetup";
+import PipelinePlayground from "./pipeline/PipelinePlayground";
 import ConnectionVisualizer from "./visualizer/ConnectionVisualizer";
 import type { Flow } from "../protocols";
 
@@ -13,6 +14,7 @@ const navigation = [
   ["learn", "Learn the Basics", "book"],
   ["library", "Protocol Library", "layers"],
   ["setup", "Network Setup", "settings"],
+  ["pipeline", "CI/CD Playground", "pipeline"],
 ] as const;
 type View = (typeof navigation)[number][0];
 export default function Workspace() {
@@ -89,6 +91,14 @@ export default function Workspace() {
           </div>
           <div hidden={view !== "setup"}>
             <NetworkSetup />
+          </div>
+          <div hidden={view !== "pipeline"}>
+            <PipelinePlayground
+              onOpenVisualizer={() => {
+                setFlowRequest({ flow: "HTTPS" });
+                setView("visualizer");
+              }}
+            />
           </div>
         </div>
       </main>

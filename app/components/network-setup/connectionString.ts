@@ -18,7 +18,7 @@ export function isServiceProtocol(value: string): value is ServiceProtocol {
   return Object.hasOwn(services, value);
 }
 
-function portNumber(value: string) {
+export function portNumber(value: string) {
   const port = Number(value);
   return /^\d{1,5}$/.test(value) && port >= 1 && port <= 65535
     ? port
