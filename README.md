@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Protocol Lab
 
-## Getting Started
+Protocol Lab is a browser-based networking lab for beginners. Follow an HTTPS request from DNS lookup to server response, learn what each protocol does, and build a virtual Ethernet network to see how addresses, cables, and service ports affect connectivity. The lab simulates traffic between virtual devices in your browser.
 
-First, run the development server:
+## What you can do
+
+- **Connection Visualizer** lets you play or step through HTTPS, TCP, DNS, UDP, and ICMP exchanges. The packet log records each step and explains what happened.
+- **Learn the Basics** covers clients and servers, IP addresses and ports, switches and routers, encapsulation, and what happens when you open a URL. Each lesson includes a short knowledge check.
+- **Protocol Library** lets you search common networking protocols and filter them by layer. Entries with a simulation link directly to the visualizer.
+- **Network Setup** lets you add virtual clients, switches, routers, and servers, connect them with Ethernet cables, and test a local path or a service connection string. The separate **IPv4 subnet practice** exercise shows when a client sends traffic directly and when it uses a default gateway.
+
+## Try a connection test
+
+1. Open **Network Setup** and select **Load example LAN** to add a client, a switch, and a server.
+2. Select **Test connection** with the prefilled HTTPS address. The lab highlights the path across the switch.
+3. Change the port in the connection string from `443` to `8443` and run the test again. The result confirms that the server is reachable and identifies the port mismatch.
+
+## Run locally
+
+Protocol Lab is built with Next.js, React, and TypeScript. Use Node.js 20.9 or later and run these commands from the project directory.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and lint
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The production build writes a static site to `out/`. Deploy that directory to a static web host.
